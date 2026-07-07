@@ -5,11 +5,11 @@
 ;   1. cmake --build build/windows-release --config Release
 ;   2. "C:\Users\Admin\AppData\Local\Programs\Inno Setup 6\ISCC.exe" installer\StudioLogNDIMIDIBridge.iss
 ;
-; Output: dist\StudioLogNDIMIDIBridge-Setup-0.1.0.exe
+; Output: dist\StudioLogNDIMIDIBridge-Setup-1.0.0.exe
 ; ============================================================================
 
 #define AppName      "StudioLog NDI MIDI Bridge"
-#define AppVersion   "0.1.0"
+#define AppVersion   "1.0.0"
 #define AppPublisher "Texas Music Cafe"
 #define AppURL       "https://texasmusiccafe.org"
 #define AppExeName   "StudioLogNDIMIDIBridge.exe"
