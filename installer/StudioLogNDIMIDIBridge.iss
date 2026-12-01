@@ -15,9 +15,10 @@
 #define AppExeName   "StudioLogNDIMIDIBridge.exe"
 #define BuildDir     "..\build\windows-release\Release"
 #define ResDir       "..\resources"
+#define AppGuid      "F3A8C2D1-4B7E-4F9A-8C3D-2E1F5A6B7C8D"
 
 [Setup]
-AppId={{F3A8C2D1-4B7E-4F9A-8C3D-2E1F5A6B7C8D}
+AppId={{{#AppGuid}}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
@@ -179,12 +180,41 @@ var
   SubKey:    String;
   UninstStr: String;
 begin
+  // Inno names the key after the GUID wrapped in braces plus "_is1".
+  // SetupSetting("AppId") returns the escaped AppId (with a doubled opening
+  // brace), which never matches, so build the name from AppGuid instead.
   SubKey    := 'SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\' +
-               '{#SetupSetting("AppId")}' + '_is1';
+               '{' + '{#AppGuid}' + '}_is1';
   UninstStr := '';
   if not RegQueryStringValue(HKLM, SubKey, 'UninstallString', UninstStr) then
     RegQueryStringValue(HKCU, SubKey, 'UninstallString', UninstStr);
   Result := UninstStr;
+end;
+
+{ ── Close the running app ──────────────────────────────────────────────────── }
+{ The app lives in the system tray, so it is usually still running when the    }
+{ user uninstalls or upgrades.  A running instance keeps the exe, NDI DLL and   }
+{ Qt DLLs/plugins locked, and the uninstaller silently leaves them behind.      }
+{ Force-close every instance and give Windows a moment to release the handles.  }
+
+procedure CloseRunningApp;
+var
+  ResultCode: Integer;
+begin
+  if Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM {#AppExeName}', '',
+          SW_HIDE, ewWaitUntilTerminated, ResultCode) then begin
+    { 0 = killed, 128 = not running }
+    Log('taskkill {#AppExeName} exit code ' + IntToStr(ResultCode));
+    if ResultCode = 0 then
+      Sleep(1500);
+  end else
+    Log('Could not run taskkill');
+end;
+
+function InitializeUninstall: Boolean;
+begin
+  CloseRunningApp;
+  Result := True;
 end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -193,6 +223,8 @@ var
   ResultCode: Integer;
 begin
   Result    := '';
+  { Close it here too: uninstallers from older builds don't do this themselves }
+  CloseRunningApp;
   UninstStr := GetPreviousUninstallString;
   if UninstStr = '' then Exit;
 
