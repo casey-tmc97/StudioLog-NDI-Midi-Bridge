@@ -89,9 +89,9 @@
   ],
 
   "buildPresets": [
-    { "name": "windows-debug",          "configurePreset": "windows-msvc-debug" },
-    { "name": "windows-release",        "configurePreset": "windows-msvc-release" },
-    { "name": "windows-relwithdebinfo", "configurePreset": "windows-msvc-relwithdebinfo" },
+    { "name": "windows-debug",          "configurePreset": "windows-msvc-debug",          "configuration": "Debug" },
+    { "name": "windows-release",        "configurePreset": "windows-msvc-release",        "configuration": "Release" },
+    { "name": "windows-relwithdebinfo", "configurePreset": "windows-msvc-relwithdebinfo", "configuration": "RelWithDebInfo" },
     { "name": "macos-debug",            "configurePreset": "macos-clang-debug" },
     { "name": "macos-release",          "configurePreset": "macos-clang-release" },
     { "name": "macos-relwithdebinfo",   "configurePreset": "macos-clang-relwithdebinfo" }
