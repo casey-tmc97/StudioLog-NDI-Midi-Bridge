@@ -26,7 +26,7 @@ Application::Application(int& argc, char** argv)
     setApplicationName("StudioLog NDI MIDI Bridge");
     setOrganizationName("Texas Music Cafe");
     setOrganizationDomain("texasmusiccafe.org");
-    setApplicationVersion("1.0.0");
+    setApplicationVersion("1.0.1");
     setWindowIcon(QIcon(":/NDI_BRIDGE.ico"));
 
     // Required for Qt::QueuedConnection to serialise SMPTETimecode across the
